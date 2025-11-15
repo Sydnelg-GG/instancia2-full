@@ -1,0 +1,10 @@
+{
+  "title": "FTP & SMB Services",
+  "schemaVersion": 39,
+  "refresh": "10s",
+  "panels": [
+    {"type":"stat","title":"FTP Up","targets":[{"expr":"probe_success{job=\"ftp\"}"}],"gridPos":{"x":0,"y":0,"w":6,"h":4}},
+    {"type":"stat","title":"SMB Up","targets":[{"expr":"probe_success{job=\"smb\"}"}],"gridPos":{"x":6,"y":0,"w":6,"h":4}},
+    {"type":"graph","title":"FTP Connections","targets":[{"expr":"ftp_connections_active"}],"gridPos":{"x":0,"y":4,"w":24,"h":6}}
+  ]
+}

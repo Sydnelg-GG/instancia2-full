@@ -1,0 +1,10 @@
+{
+  "title": "Network Traffic",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {"title":"RX Bytes","type":"graph","targets":[{"expr":"rate(node_network_receive_bytes_total[1m])"}],"gridPos":{"x":0,"y":0,"w":24,"h":6}},
+    {"title":"TX Bytes","type":"graph","targets":[{"expr":"rate(node_network_transmit_bytes_total[1m])"}],"gridPos":{"x":0,"y":6,"w":24,"h":6}}
+  ]
+}

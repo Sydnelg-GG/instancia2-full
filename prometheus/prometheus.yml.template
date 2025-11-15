@@ -1,0 +1,19 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'node'
+    static_configs:
+      - targets: ['localhost:9100']
+
+  - job_name: 'docker'
+    static_configs:
+      - targets: ['docker.for.mac.localhost:9323']
+
+  - job_name: 'ftp'
+    static_configs:
+      - targets: ['${FTP_HOST}:21']
+
+  - job_name: 'smb'
+    static_configs:
+      - targets: ['${SAMBA_HOST}:445']

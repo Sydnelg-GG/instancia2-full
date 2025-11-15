@@ -1,0 +1,81 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": ["security", "fail2ban"],
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timezone": "",
+  "title": "Fail2ban Security Overview",
+  "uid": "fail2ban-overview",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Total IPs Banned (All Time)",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "sum(fail2ban_jail_total_banned)",
+          "legendFormat": "banned",
+          "refId": "A"
+        }
+      ],
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 }
+    },
+    {
+      "type": "stat",
+      "title": "IPs Currently Banned",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "sum(fail2ban_jail_current_banned)",
+          "legendFormat": "current",
+          "refId": "A"
+        }
+      ],
+      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 4 }
+    },
+    {
+      "type": "graph",
+      "title": "Failed Login Attempts (per jail)",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "sum by (jail) (rate(fail2ban_jail_failures_total[5m]))",
+          "legendFormat": "{{jail}}",
+          "refId": "A"
+        }
+      ],
+      "gridPos": { "x": 0, "y": 4, "w": 12, "h": 6 }
+    },
+    {
+      "type": "table",
+      "title": "Current Banned IPs by Jail",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "fail2ban_jail_current_banned",
+          "legendFormat": "{{jail}}",
+          "refId": "A"
+        }
+      ],
+      "gridPos": { "x": 0, "y": 10, "w": 12, "h": 8 }
+    }
+  ]
+}

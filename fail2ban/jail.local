@@ -1,0 +1,9 @@
+[DEFAULT]
+banaction = iptables-multiport
+backend = auto
+
+[sshd]
+enabled = true
+port = ${F2B_SSH_PORT}
+logpath = /var/log/auth.log
+maxretry = 3

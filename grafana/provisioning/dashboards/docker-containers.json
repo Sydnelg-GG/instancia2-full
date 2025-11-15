@@ -1,0 +1,11 @@
+{
+  "title": "Docker Containers",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {"title":"CPU % per Container","type":"graph","targets":[{"expr":"rate(container_cpu_usage_seconds_total[1m])*100"}],"gridPos":{"x":0,"y":0,"w":24,"h":6}},
+    {"title":"Memory per Container","type":"graph","targets":[{"expr":"container_memory_usage_bytes"}],"gridPos":{"x":0,"y":6,"w":24,"h":6}},
+    {"title":"Restarts","type":"stat","targets":[{"expr":"container_restart_count"}],"gridPos":{"x":0,"y":12,"w":6,"h":4}}
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": null,
+  "title": "System Overview",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "CPU Usage %",
+      "targets": [{"expr": "100 - (avg by(instance)(irate(node_cpu_seconds_total{mode=\"idle\"}[5m])) * 100)"}],
+      "gridPos": {"x":0,"y":0,"w":8,"h":4}
+    },
+    {
+      "type": "stat",
+      "title": "Memory Used %",
+      "targets": [{"expr": "(1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100"}],
+      "gridPos": {"x":8,"y":0,"w":8,"h":4}
+    },
+    {
+      "type": "stat",
+      "title": "Disk Usage %",
+      "targets": [{"expr": "(node_filesystem_size_bytes{mountpoint=\"/\"} - node_filesystem_free_bytes{mountpoint=\"/\"}) / node_filesystem_size_bytes{mountpoint=\"/\"} * 100"}],
+      "gridPos": {"x":16,"y":0,"w":8,"h":4}
+    },
+    {
+      "type": "graph",
+      "title": "Load Average",
+      "targets": [{"expr": "node_load1"}],
+      "gridPos": {"x":0,"y":4,"w":24,"h":6}
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+groups:
+  - name: instancia1-alertas
+    rules:
+
+      - alert: WebDown
+        expr: up{job="web_inst1"} == 0
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          description: "La web en Instancia1 no responde"
+
+      - alert: HighCPU_Inst1
+        expr: rate(container_cpu_usage_seconds_total{instance="${PUBLIC_IP_INST1}:8080"}[2m]) > 0.70
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          description: "CPU alta en Instancia1 (cAdvisor)"
